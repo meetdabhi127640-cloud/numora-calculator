@@ -11,6 +11,7 @@ import { EditingBanner, InputCard, SummaryCard } from '../components/QuickCompon
 import { triggerHaptic } from '../utils/feedback';
 
 export function LightBillScreen({
+
   theme,
   onSaveHistory,
   onUpdateHistory,
