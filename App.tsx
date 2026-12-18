@@ -30,6 +30,7 @@ import { AgeScreen } from './src/screens/AgeScreen';
 import { LightBillScreen } from './src/screens/LightBillScreen';
 import { BillSplitScreen } from './src/screens/BillSplitScreen';
 import { HistoryScreen } from './src/screens/HistoryScreen';
+import { AboutScreen } from './src/screens/AboutScreen';
 
 const TAB_TITLES: Record<MainTab, string> = {
   home: 'Numora Calculator',
@@ -42,6 +43,7 @@ const TAB_TITLES: Record<MainTab, string> = {
   light_bill: 'Light Bill Calculator',
   bill_split: 'Bill Split Calculator',
   history: 'History',
+  about: 'About',
 };
 
 const TABS: { id: MainTab; label: string }[] = [
@@ -55,6 +57,7 @@ const TABS: { id: MainTab; label: string }[] = [
   { id: 'light_bill', label: 'Light Bill' },
   { id: 'bill_split', label: 'Bill Split' },
   { id: 'history', label: 'History' },
+  { id: 'about', label: 'About' },
 ];
 
 export default function App() {
@@ -162,6 +165,8 @@ export default function App() {
         return <Ionicons name="people-outline" size={19} color={color} />;
       case 'history':
         return <Ionicons name="time-outline" size={19} color={color} />;
+      case 'about':
+        return <Ionicons name="information-circle-outline" size={19} color={color} />;
     }
   };
 
@@ -186,7 +191,25 @@ export default function App() {
               >
                 <Ionicons name="arrow-back" size={22} color={theme.text} />
               </Pressable>
-            ) : null}
+            ) : (
+              <Pressable
+                onPress={() => {
+                  triggerHaptic('light');
+                  switchTab('about');
+                }}
+                hitSlop={8}
+                style={[
+                  styles.headerBtn,
+                  { backgroundColor: theme.card, borderColor: theme.cardBorder },
+                ]}
+              >
+                <Ionicons
+                  name="information-circle-outline"
+                  size={18}
+                  color={theme.text}
+                />
+              </Pressable>
+            )}
           </View>
 
           <Text
@@ -326,6 +349,7 @@ export default function App() {
                 onEditItem={handleEditItem}
               />
             ) : null}
+            {activeTab === 'about' ? <AboutScreen theme={theme} /> : null}
           </View>
         </KeyboardAvoidingView>
 

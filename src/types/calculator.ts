@@ -10,7 +10,8 @@ export type MainTab =
   | 'age'
   | 'light_bill'
   | 'bill_split'
-  | 'history';
+  | 'history'
+  | 'about';
 
 export type ModuleCategory =
   | 'All'
