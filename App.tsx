@@ -138,6 +138,9 @@ export default function App() {
     });
   }, []);
 
+
+
+
   const handleClearHistory = useCallback(() => {
     setHistory([]);
     saveHistory([]);

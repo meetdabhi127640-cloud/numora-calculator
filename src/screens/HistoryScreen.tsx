@@ -13,6 +13,8 @@ import { HistoryEntry } from '../types/calculator';
 import { copyToClipboard, triggerHaptic } from '../utils/feedback';
 
 
+
+
 export function HistoryScreen({
   theme,
   history,
