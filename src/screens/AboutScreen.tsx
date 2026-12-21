@@ -3,11 +3,13 @@ import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemePalette } from '../theme/theme';
 
+
+
 const TEAM_MEMBERS = [
   {
     name: 'Dabhi Meet',
     erNo: '92400527194',
-    initials: 'DM',
+    initials: 'DM',   
   },
   {
     name: 'Raj Kadecha',
